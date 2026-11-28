@@ -1,6 +1,8 @@
 # karaoke-type
 
-Type along to song lyrics in sync with the music (inspired by memetrollsXD/karaoketype, with permission). Based on Rutger505-Org/nextjs-template: same stack, CI/K3s deploy, branch/PR rules and pitfalls, see that repo's AGENTS.md.
+Type along to song lyrics in sync with the music (inspired by memetrollsXD/karaoketype, with permission). Based on Rutger505-Org/nextjs-template: same stack, CI/K3s deploy and pitfalls, see that repo's AGENTS.md.
+
+- **Work on main** (Rutger): commit + push straight to main, no branch/PR. Overrides the template's branch/PR rules
 
 - Songs: pipeline + data live in the private repo Rutger505-Org/karaoke-type-songs (its docs/songs.md), published to `cdn.rutgerpronk.com/karaoke/`; app reads that catalog server-side, schema = zod in `src/lib/catalog.ts`
 - Prod `https://karaoke-type.rutgerpronk.com`, previews `https://pr-<N>.karaoke-type.rutgerpronk.com`
