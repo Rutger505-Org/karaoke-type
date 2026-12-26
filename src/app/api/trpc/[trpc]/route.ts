@@ -1,6 +1,7 @@
 import { fetchRequestHandler } from "@trpc/server/adapters/fetch";
 import { type NextRequest } from "next/server";
 
+import { rootCause } from "@/lib/error-report";
 import { appRouter } from "@/server/api/root";
 import { createTRPCContext } from "@/server/api/trpc";
 import { sendDiscordMessage } from "@/server/discord";
@@ -27,9 +28,9 @@ const handler = (req: NextRequest) =>
         console.debug(`[trpc] ${where} failed: ${error.code}`);
         return;
       }
-      console.error(`[trpc] ${where} failed: ${error.message}`, error.cause);
+      console.error(`[trpc] ${where} failed`, rootCause(error));
       void sendDiscordMessage(
-        `tRPC error on \`${where}\`: ${error.message.slice(0, 500)}`,
+        `tRPC error on \`${where}\`, see the server logs`,
       );
     },
   });

@@ -1,4 +1,5 @@
-import { reportClientError } from "@/server/report-client-error";
+import { reportError } from "@/client/report-error";
+import { trpcErrorReport } from "@/lib/error-report";
 import {
   defaultShouldDehydrateQuery,
   MutationCache,
@@ -10,21 +11,14 @@ import SuperJSON from "superjson";
 export const createQueryClient = () =>
   new QueryClient({
     queryCache: new QueryCache({
-      onError: (error, query) => {
-        void reportClientError(
-          "query",
-          `Key: ${JSON.stringify(query.queryKey)}\nError: ${error.message}`,
-        );
-      },
+      onError: (error, query) =>
+        reportError(trpcErrorReport("query", query.queryKey, error)),
     }),
     mutationCache: new MutationCache({
-      onError: (error, variables, _context, mutation) => {
-        void reportClientError(
-          "mutation",
-          `Key: ${JSON.stringify(mutation.options.mutationKey)}\n` +
-            `Variables: ${JSON.stringify(variables)}\nError: ${error.message}`,
-        );
-      },
+      onError: (error, _variables, _context, mutation) =>
+        reportError(
+          trpcErrorReport("mutation", mutation.options.mutationKey, error),
+        ),
     }),
     defaultOptions: {
       queries: {
