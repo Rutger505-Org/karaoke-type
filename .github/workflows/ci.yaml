@@ -15,7 +15,15 @@ jobs:
   code-quality:
     uses: ./.github/workflows/code-quality.yaml
 
+  # PR previews: deploy (and clean up on close) without waiting for the checks.
   deploy:
+    if: github.event_name == 'pull_request'
+    uses: Rutger505-Org/kubernetes-infrastructure/.github/workflows/deployments.yaml@main
+    secrets: inherit
+
+  deploy-production:
+    if: github.event_name != 'pull_request'
+    needs: [code-quality]
     uses: Rutger505-Org/kubernetes-infrastructure/.github/workflows/deployments.yaml@main
     secrets: inherit
 
