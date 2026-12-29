@@ -107,8 +107,8 @@ resource "kubernetes_service" "preview_database" {
   }
 }
 
-# The database before PostgreSQL. Kept untouched until the move has proven
-# itself; removing it deletes the data.
+# The database before PostgreSQL, no longer used by the app. Removing this deletes
+# the data.
 resource "kubernetes_persistent_volume_claim" "sqlite_db" {
   count = local.database_production ? 1 : 0
 

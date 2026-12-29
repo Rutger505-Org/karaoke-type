@@ -13,6 +13,10 @@
 # testing
 /coverage
 
+# SQLite files from before the move to PostgreSQL
+/data/
+*.sqlite*
+
 # next.js
 /.next/
 /out/
