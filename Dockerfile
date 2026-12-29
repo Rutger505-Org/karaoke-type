@@ -38,7 +38,7 @@ FROM base AS production
 
 ENV NODE_ENV=production
 
-RUN bun install drizzle-kit@0.31.1 drizzle-orm@0.43.1 @libsql/client@0.14.0
+RUN bun install drizzle-kit@0.31.11 drizzle-orm@0.45.4 postgres@4.4.0
 
 RUN addgroup --system --gid 1001 nodejs \
     && adduser --system --uid 1001 nextjs
@@ -49,6 +49,7 @@ RUN chown -R nextjs:nodejs /app
 COPY --chown=nextjs:nodejs package.json bun.lock ./
 COPY --chown=nextjs:nodejs drizzle.config.ts ./
 COPY --chown=nextjs:nodejs drizzle ./drizzle
+COPY --chown=nextjs:nodejs scripts ./scripts
 
 # Web application
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
