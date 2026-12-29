@@ -49,7 +49,6 @@ RUN chown -R nextjs:nodejs /app
 COPY --chown=nextjs:nodejs package.json bun.lock ./
 COPY --chown=nextjs:nodejs drizzle.config.ts ./
 COPY --chown=nextjs:nodejs drizzle ./drizzle
-COPY --chown=nextjs:nodejs scripts ./scripts
 
 # Web application
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
