@@ -48,6 +48,7 @@ export const scoreRouter = createTRPCRouter({
     .query(async ({ ctx, input }) => {
       const ranked = ctx.db
         .select({
+          id: score.id,
           userId: score.userId,
           score: score.score,
           accuracy: score.accuracy,
@@ -73,7 +74,7 @@ export const scoreRouter = createTRPCRouter({
         .from(ranked)
         .innerJoin(user, eq(user.id, ranked.userId))
         .where(eq(ranked.rank, 1))
-        .orderBy(desc(ranked.score), asc(ranked.createdAt))
+        .orderBy(desc(ranked.score), asc(ranked.createdAt), asc(ranked.id))
         .limit(10);
 
       // Never empty and never the (private) email.

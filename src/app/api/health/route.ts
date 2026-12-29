@@ -4,9 +4,9 @@ import { sql } from "drizzle-orm";
 export const dynamic = "force-dynamic";
 
 /** Readiness probe (deploy/main.tf). Importing `db` also validates the env vars. */
-export function GET() {
+export async function GET() {
   try {
-    db.get(sql`select 1`);
+    await db.execute(sql`select 1`);
     return Response.json({ status: "ok" });
   } catch (error) {
     console.error("[health] database check failed", error);

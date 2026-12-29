@@ -10,7 +10,7 @@ bun run --silent typecheck     # tsc (CI); the build ignores type errors
 bun test --only-failures       # CI; unit tests in src/lib/*.test.ts, no DB/network
 bun test --only-failures src/lib/game.test.ts -t skip   # one file / name
 bun db:generate -- --name "<name>" && bun db:migrate
-cp .env.example .env && bun db:migrate && bun dev       # songs come from the live CDN
+cp .env.example .env && docker compose up -d db && bun db:migrate && bun dev       # songs come from the live CDN
 ```
 
 ## Map

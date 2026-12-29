@@ -20,9 +20,10 @@ Copy the [.env.example](.env.example) file to a new file `.env` and fill in the 
 cp .env.example .env
 ```
 
-Run the database migration command:
+Start the database and run its migrations:
 
 ```bash
+docker compose up -d db
 bun db:migrate
 ```
 
@@ -101,17 +102,4 @@ When thats done you can run the migration command again.
 
 #### Database in Kubernetes
 
-You can copy the sqlite file over this command:
-
-```bash
-kubectl cp <namespace>/<pod-name>:/app/data/db.sqlite ./prod-db.sqlite
-```
-
-With k9s you can copy the pod name with `c`
-
-Windows with Datagrip shows a warning locking issues will occur because of WSL.
-Copy the file to your Windows filesystem with the following command:
-
-```bash
-kubectl cp <namespace>/<pod-name>:/app/data/db.sqlite  /mnt/c/Users/<user>/Documents/
-```
+Production uses the `karaoke-type` database on the PostgreSQL container of `homelab-infrastructure` (`postgres_databases` in its `postgres` role, backed up every night). Its URL is the secret `DEPLOYMENT_DATABASE_URL` in the GitHub environment `production`: that way previews can't reach it. A preview gets its own empty PostgreSQL in its namespace.

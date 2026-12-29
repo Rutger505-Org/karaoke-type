@@ -1,6 +1,6 @@
 import { env } from "@/env";
-import { Database } from "bun:sqlite";
-import { drizzle } from "drizzle-orm/bun-sqlite";
+import { drizzle } from "drizzle-orm/postgres-js";
+import postgres from "postgres";
 import * as schema from "./schema";
 
 /**
@@ -8,11 +8,10 @@ import * as schema from "./schema";
  * update.
  */
 const globalForDb = globalThis as unknown as {
-  client: Database | undefined;
+  client: postgres.Sql | undefined;
 };
 
-export const client =
-  globalForDb.client ?? new Database(env.DATABASE_SQLITE_PATH);
+const client = globalForDb.client ?? postgres(env.DATABASE_URL);
 if (env.NODE_ENV !== "production") globalForDb.client = client;
 
 export const db = drizzle(client, { schema });

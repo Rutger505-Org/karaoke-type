@@ -31,6 +31,7 @@
     "lucide-react": "^1.96.0",
     "next": "^16.5.3",
     "nodemailer": "^10.6.11",
+    "postgres": "4.4.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "server-only": "^0.0.1",
@@ -40,7 +41,6 @@
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.7",
-    "@libsql/client": "^0.17.4",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^26.6.12",
     "@types/nodemailer": "^8.0.2",
