@@ -102,4 +102,4 @@ When thats done you can run the migration command again.
 
 #### Database in Kubernetes
 
-Production uses the `karaoke-type` database on the PostgreSQL container of `homelab-infrastructure` (`postgres_databases` in its `postgres` role, backed up every night). Its URL is the secret `DEPLOYMENT_DATABASE_URL` in the GitHub environment `production`: that way previews can't reach it. A preview gets its own empty PostgreSQL in its namespace.
+Production uses the `karaoke-type` database on the PostgreSQL cluster of `kubernetes-infrastructure` (`10-postgres`), backed up to the object storage. Its URL is the secret `DEPLOYMENT_CLUSTER_DATABASE_URL` in the GitHub environment `production`: that way previews can't reach it. A preview gets its own empty PostgreSQL in its namespace.

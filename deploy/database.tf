@@ -1,13 +1,15 @@
-# Production uses the PostgreSQL container on the LAN (homelab-infrastructure,
-# role postgres). A preview gets its own empty server that goes away with its
+# Production uses the PostgreSQL cluster in Kubernetes (kubernetes-infrastructure
+# 10-postgres). A preview gets its own empty server that goes away with its
 # namespace, and never sees the production address or password.
 locals {
   database_production = terraform.workspace == "production"
   database_url = (
     local.database_production
-    ? lookup(var.secrets, "DATABASE_URL", "")
+    ? lookup(var.secrets, "CLUSTER_DATABASE_URL", "")
     : "postgres://postgres@postgres:5432/postgres"
   )
+  # The PostgreSQL container on the LAN, copied once.
+  previous_database_url = local.database_production ? lookup(var.secrets, "DATABASE_URL", "") : ""
 }
 
 resource "kubernetes_deployment" "preview_database" {
