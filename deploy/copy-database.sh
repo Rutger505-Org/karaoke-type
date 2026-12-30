@@ -1,5 +1,8 @@
 set -euo pipefail
 
+# The two servers have different time zones, which changes how the same moment is written.
+export PGTZ=UTC
+
 if [ "$(psql "$DATABASE_URL" -XAtc "SELECT to_regclass('drizzle.copied') IS NOT NULL")" = t ]; then
   echo "[copy-database] already copied, skipping"
   exit 0
