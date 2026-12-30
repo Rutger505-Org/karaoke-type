@@ -104,7 +104,8 @@ resource "kubernetes_deployment" "app" {
           content {
             name    = "${var.application_name}-copy-database"
             image   = "ghcr.io/cloudnative-pg/postgresql:18.7-minimal-trixie"
-            command = ["bash", "-c", file("${path.module}/copy-database.sh")]
+            # Kubernetes turns $$ into $ and fills in $(NAME) in a command.
+            command = ["bash", "-c", replace(file("${path.module}/copy-database.sh"), "$", "$$")]
 
             env_from {
               secret_ref {
