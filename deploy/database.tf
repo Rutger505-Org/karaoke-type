@@ -108,30 +108,3 @@ resource "kubernetes_service" "preview_database" {
     }
   }
 }
-
-# The database before PostgreSQL, no longer used by the app. Removing this deletes
-# the data.
-resource "kubernetes_persistent_volume_claim" "sqlite_db" {
-  count = local.database_production ? 1 : 0
-
-  metadata {
-    name      = "${var.application_name}-sqlite-db"
-    namespace = kubernetes_namespace.app.metadata[0].name
-  }
-
-  spec {
-    access_modes = ["ReadWriteOnce"]
-
-    storage_class_name = "local-path"
-
-    resources {
-      requests = {
-        storage = "100Mi"
-      }
-    }
-  }
-
-  lifecycle {
-    prevent_destroy = true
-  }
-}
